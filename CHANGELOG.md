@@ -7,6 +7,13 @@ All notable changes to SuperCalPlan are documented here. The format is based on
 SuperCalPlan is a fork of [CalPlan](https://github.com/corbin-auriti/calplan).
 The entries from 0.9.12 down are CalPlan's, kept as CalPlan published them.
 
+## Unreleased
+
+### Changed
+- Planned times in Tasks and the last Reconcile run are shown as ISO dates
+  ("2026-10-25 09:00"), no longer as "today", "tomorrow", a weekday name or in
+  the browser's locale.
+
 ## SuperCalPlan 1.0.0 — 2026-10-21
 
 First release of the fork, based on CalPlan 0.9.12 (commit `75e05b2`). The

@@ -545,22 +545,9 @@
 
 	function hhmm(date) { return pad2(date.getHours()) + ':' + pad2(date.getMinutes()) }
 
-	/** A block start for the task list: "today 16:15", "tomorrow 09:00", "Mon 16:15", else "2026-10-25 09:00". */
+	/** A block start for the task list: "2026-10-25 09:00". */
 	function shortWhen(seconds) {
 		var date = new Date(seconds * 1000)
-		var today = new Date()
-		today.setHours(0, 0, 0, 0)
-		var days = Math.round((new Date(date.getFullYear(), date.getMonth(), date.getDate()) - today) / 86400000)
-		if (days === 0) return t('today {time}', { time: hhmm(date) })
-		if (days === 1) return t('tomorrow {time}', { time: hhmm(date) })
-		if (days > 1 && days < 7) {
-			var weekday = ''
-			try {
-				var locale = (window.OC && typeof OC.getLanguage === 'function' && OC.getLanguage()) || undefined
-				weekday = date.toLocaleDateString(locale, { weekday: 'short' })
-			} catch (e) {}
-			if (weekday) return weekday + ' ' + hhmm(date)
-		}
 		return isoDay(date) + ' ' + hhmm(date)
 	}
 
@@ -659,7 +646,8 @@
 			return
 		}
 		var time = run.timestamp || t('unknown time')
-		try { time = new Date(time).toLocaleString() } catch (e) {}
+		var date = new Date(time)
+		if (!isNaN(date.getTime())) time = isoDay(date) + ' ' + hhmm(date)
 		var summary = document.createElement('p')
 		summary.appendChild(document.createTextNode(time + ' · ' + (run.trigger || 'other') + ': '))
 		var strong = document.createElement('strong')
