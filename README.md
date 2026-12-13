@@ -94,7 +94,7 @@ The fixes and features below were also proposed to CalPlan as
 
 ## Requirements
 
-- Nextcloud 32–34 (tested on 34.0.4)
+- Nextcloud 32–35 (tested on 34.0.4 and 35.0.4)
 - PHP 8.2 or newer
 - Nextcloud Tasks and Calendar
 - Nextcloud background jobs (cron) for the timed checks
@@ -358,7 +358,7 @@ scripts/appstore-tarball.sh   # build/supercalplan-<version>.tar.gz for a releas
 The unit tests cover scheduling, reconciliation, iCalendar, exclusions, review,
 history and scale; `sabre/vobject` (`composer require --dev sabre/vobject`) is
 needed for the iCalendar tests, which skip themselves without it. Behaviour in a
-running Nextcloud has been checked on Nextcloud 34.
+running Nextcloud has been checked on Nextcloud 34 and 35.
 
 ## Credits
 
